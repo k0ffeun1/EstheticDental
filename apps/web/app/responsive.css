@@ -430,3 +430,17 @@ html { scroll-padding-top: 20px; }
       linear-gradient(0deg, rgba(20,49,56,.91) 0%, rgba(33,76,83,.68) 38%, rgba(33,76,83,.18) 68%, transparent 88%);
   }
 }
+
+/* Hero copy hierarchy and refined desktop proportions. */
+#home .intro .hero-tagline { display: block; font-weight: 500; margin-bottom: 8px; }
+#home .intro .hero-description { display: block; }
+#home .intro .btn { width: 275px; max-width: 100%; justify-content: space-between; }
+@media (min-width: 1401px) {
+  #home > header .brand { font-size: 17.6px; }
+  #home > header .brand svg { width: 75px; }
+  #home > header nav { gap: clamp(19.2px, 2.16vw, 33.6px); }
+}
+@media (min-width: 981px) and (max-width: 1400px) {
+  #home > header .brand svg { width: 60.5px; }
+  #home > header nav { gap: 18px; }
+}
