@@ -1,5 +1,5 @@
 import { asset } from "./asset";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import { clinic } from "./clinic";
 
 export function Hero({ onBook }: { onBook: () => void }) {
@@ -26,7 +26,6 @@ export function Hero({ onBook }: { onBook: () => void }) {
           </p>
           <button className="btn ivory" onClick={onBook}>
             Записаться на приём
-            <ArrowUpRight size={21} />
           </button>
         </div>
         <div className="cover-foot">
