@@ -518,3 +518,26 @@ html { scroll-padding-top: 20px; }
       linear-gradient(0deg, rgba(133,213,211,.99) 0%, rgba(153,222,219,.96) 38%, rgba(153,222,219,.35) 68%, transparent 88%);
   }
 }
+
+/* Consistent, restrained interaction feedback across all controls. */
+#home :is(button, .btn, .more, .phone, .service-link, summary) {
+  transition: background-color .24s ease, color .24s ease, border-color .24s ease, box-shadow .24s ease, transform .24s ease, filter .24s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #home :is(button:not(:disabled), .btn:not(:disabled), .more, .phone, .service-link, summary):hover {
+    transition-delay: .075s;
+    filter: brightness(.94);
+  }
+  #home .intro .btn.ivory:hover { transform: translateY(-2px); box-shadow: 0 7px 20px #00000020; }
+  #home > main > .hero[data-tone="cream"] .intro .btn.ivory:hover { background: #e8dcc8; color: #554337; border-color: #554337; }
+  #home > main > .hero[data-tone="aqua"] .intro .btn.ivory:hover { background: #b7e9e5; color: #173c40; border-color: #173c40; }
+  #home > header .actions .primary:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  #home .hero-tone-preview button:hover { background: #ffffff25; border-color: #ffffffaa; }
+  #home .hero-tone-preview button[aria-pressed="true"]:hover { background: #e8dcc8; }
+  #home :is(.toggle, .close, .choices button:not(:disabled)):hover { box-shadow: inset 0 0 0 1px currentColor; }
+}
+#home :is(button:not(:disabled), .btn:not(:disabled)):active { transform: translateY(1px); transition-delay: 0s; }
+#home :is(button, .btn, .more, .phone, .service-link, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  #home :is(button, .btn, .more, .phone, .service-link, summary) { transition: none !important; transform: none !important; }
+}
