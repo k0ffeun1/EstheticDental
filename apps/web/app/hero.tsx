@@ -30,8 +30,8 @@ export function Hero({ onBook }: { onBook: () => void }) {
         </div>
         <div className="cover-foot">
           <a href="#services" className="down">
-            <ArrowDown size={20} />
-            Направления лечения
+            <span>Направления лечения</span>
+            <ChevronsDown size={24} strokeWidth={1.4} aria-hidden="true" />
           </a>
         </div>
       </div>
