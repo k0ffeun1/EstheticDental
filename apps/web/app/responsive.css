@@ -409,3 +409,9 @@ html { scroll-padding-top: 20px; }
   #home > main > .hero .cover { padding-top: 210px; }
   #home > main > .hero .gallery:after { background: linear-gradient(180deg, #17241ebd, transparent 30%), linear-gradient(0deg, #181d17bc 0%, #23221999 49%, #2322190d 92%); }
 }
+
+/* Full-screen opening section; content may grow on short displays. */
+#home > main > .hero .cover {
+  min-height: 100vh;
+  min-height: 100svh;
+}
