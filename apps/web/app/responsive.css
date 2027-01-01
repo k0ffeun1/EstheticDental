@@ -415,3 +415,18 @@ html { scroll-padding-top: 20px; }
   min-height: 100vh;
   min-height: 100svh;
 }
+
+/* Petrol Blue hero grade: preserve natural skin tones and photo detail. */
+#home > main > .hero { background: #203638; }
+#home > main > .hero .gallery img { filter: saturate(0.96); }
+#home > main > .hero .gallery:after {
+  background: linear-gradient(180deg, rgba(20,43,48,.82), transparent 28%),
+    linear-gradient(90deg, rgba(20,49,56,.88) 0%, rgba(33,76,83,.68) 30%, rgba(33,76,83,.30) 48%, transparent 72%),
+    linear-gradient(0deg, rgba(20,43,48,.42), transparent 24%);
+}
+@media (max-width: 980px) {
+  #home > main > .hero .gallery:after {
+    background: linear-gradient(180deg, rgba(20,43,48,.78), transparent 27%),
+      linear-gradient(0deg, rgba(20,49,56,.91) 0%, rgba(33,76,83,.68) 38%, rgba(33,76,83,.18) 68%, transparent 88%);
+  }
+}
