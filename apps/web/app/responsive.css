@@ -559,3 +559,18 @@ html { scroll-padding-top: 20px; }
 @media (prefers-reduced-motion: reduce) {
   #home .hero .down svg, #home .hero .down span { transition: none !important; transform: none !important; }
 }
+
+/* Navigation feedback must not depend on primary-pointer media detection. */
+#home > header :is(nav > a, .nav-services > button, .phone) { cursor: pointer; }
+#home > header :is(nav > a, .nav-services > button, .phone)::after { transition: transform .24s ease; }
+#home > header :is(nav > a, .nav-services > button, .phone):is(:hover, :focus-visible)::after { transform: scaleX(1); transition-delay: .075s; }
+#home > header .actions .primary:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 16%, transparent); }
+#home > header .actions .primary:hover svg { transform: translate(3px,-3px); }
+#home > header .catalog :is(a,button):hover { background: #e2e4d7; }
+#home .intro .btn.ivory:hover { background: #214c53; color: #f5f2e9; border-color: #789b9d; }
+#home > main > .hero[data-tone="cream"] .intro .btn.ivory:hover { background: #e8dcc8; color: #554337; border-color: #554337; }
+#home > main > .hero[data-tone="aqua"] .intro .btn.ivory:hover { background: #b7e9e5; color: #173c40; border-color: #173c40; }
+#home .intro .btn.ivory:hover { box-shadow: 0 7px 20px #00000020; transition-delay: .075s; }
+#home :is(.more,.service-link,summary):hover { color: #697858; }
+#home :is(.more,.service-link):hover svg { transform: translate(3px,-3px); }
+#home .hero-tone-preview button:hover { border-color: #fff; }
