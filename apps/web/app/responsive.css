@@ -468,3 +468,20 @@ html { scroll-padding-top: 20px; }
 .hero-tone-preview:hover, .hero-tone-preview:focus-within { opacity: 1; }
 .hero-tone-preview button { cursor: pointer; border: 1px solid #ffffff55; border-radius: 5px; background: transparent; color: white; font: 500 12px/1.2 var(--sans); padding: 8px 10px; }
 .hero-tone-preview button[aria-pressed="true"] { background: #f5f2e9; color: #203638; }
+
+/* Aqua Splash-inspired screen palette, with dark text for contrast. */
+#home > main > .hero[data-tone="aqua"] { color: #173c40; background: #85d5d3; }
+#home > main > .hero[data-tone="aqua"] .gallery:after {
+  background: linear-gradient(180deg, rgba(20,54,59,.85), transparent 25%),
+    linear-gradient(90deg, rgba(133,213,211,.99) 0%, rgba(153,222,219,.96) 32%, rgba(153,222,219,.62) 49%, transparent 76%),
+    linear-gradient(0deg, rgba(133,213,211,.55), transparent 24%);
+}
+#home > main > .hero[data-tone="aqua"] .intro .btn.ivory { background: #214c53; color: #fffdf6; border-color: #214c53; }
+#home > main > .hero[data-tone="aqua"] .down { color: #173c40; }
+@media (max-width: 980px) {
+  #home > main > .hero[data-tone="aqua"] .gallery:after {
+    background: linear-gradient(180deg, rgba(20,54,59,.85), transparent 25%),
+      linear-gradient(0deg, rgba(133,213,211,.99) 0%, rgba(153,222,219,.96) 38%, rgba(153,222,219,.35) 68%, transparent 88%);
+  }
+}
+.hero-tone-preview { max-width: calc(100% - 24px); flex-wrap: wrap; }
