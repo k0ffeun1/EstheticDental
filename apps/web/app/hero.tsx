@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { asset } from "./asset";
-import { ArrowDown } from "lucide-react";
+import { ChevronsDown } from "lucide-react";
 
 export function Hero({ onBook }: { onBook: () => void }) {
   const [tone, setTone] = useState<"petrol" | "cream" | "aqua">("petrol");
