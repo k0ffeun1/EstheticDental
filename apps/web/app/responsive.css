@@ -1,0 +1,369 @@
+@media (max-width: 1280px) {
+  .container {
+    width: 90%;
+  }
+  .bar {
+    gap: 16px;
+    height: 80px;
+  }
+  nav {
+    font-size: 14px;
+    gap: 19px;
+  }
+  .phone {
+    font-size: 15px;
+  }
+  .actions {
+    gap: 19px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .brand svg {
+    width: 55px;
+  }
+  .service-section,
+  .split,
+  .about {
+    gap: 6%;
+  }
+  .small {
+    padding-inline: 18px;
+    gap: 14px;
+  }
+}
+@media (max-width: 1120px) {
+  .phone span {
+    display: none;
+  }
+  .phone {
+    width: 44px;
+    height: 44px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .cover {
+    min-height: 550px;
+  }
+  .service-section h2 {
+    margin-bottom: 28px;
+  }
+  .about img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .btn {
+    font-size: 15px;
+  }
+}
+@media (max-width: 980px) {
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--paper);
+    padding: 10px 5% 22px;
+    box-shadow: 0 12px 20px #2c423710;
+    max-height: 80dvh;
+    overflow: auto;
+  }
+  nav.open {
+    display: block;
+  }
+  nav > a,
+  .nav-services > button {
+    display: flex;
+    width: 100%;
+    padding-block: 13px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--line);
+    justify-content: space-between;
+  }
+  .catalog {
+    position: static;
+    width: auto;
+    box-shadow: none;
+    background: #efeee8;
+    border: 0;
+  }
+  .mobile-phone {
+    display: flex;
+    justify-content: start;
+    border: 0;
+  }
+  .phone span {
+    display: inline;
+  }
+  .phone {
+    width: auto;
+    margin-right: 12px;
+  }
+  h1 {
+    font-size: 7vw;
+  }
+  h2 {
+    font-size: 3.85vw;
+  }
+  .intro p {
+    max-width: 23em;
+    font-size: 16px;
+  }
+  .gallery img[data-view="doctor"] {
+    object-position: 58% center;
+  }
+  .service-section,
+  .about {
+    gap: 4%;
+  }
+  .split {
+    grid-template-columns: 0.62fr 1fr;
+  }
+  .about p:not(.kicker) {
+    font-size: 16px;
+  }
+  .more {
+    gap: 8px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    height: 68px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .brand svg {
+    width: 49px;
+  }
+  .phone span,
+  .actions .small {
+    display: none;
+  }
+  .phone {
+    width: 44px;
+    margin: 0;
+  }
+  .phone svg {
+    width: 21px;
+    height: 21px;
+  }
+  .actions {
+    gap: 3px;
+  }
+  .cover {
+    min-height: 600px;
+    justify-content: flex-end;
+    padding: 210px 0 94px;
+  }
+  .gallery img[data-view="doctor"] {
+    object-position: 80% center;
+  }
+  .gallery img[data-view="patient"] {
+    object-position: 83% center;
+    transform-origin: 75% 100%;
+    transform: scale(1.29);
+  }
+  .gallery:after {
+    background: linear-gradient(
+      0deg,
+      #181d17bc 0%,
+      rgba(35, 34, 25, 0.6) 49%,
+      rgba(35, 34, 25, 0.05) 92%
+    );
+  }
+  .location {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .location svg {
+    width: 15px;
+  }
+  h1 {
+    font-size: clamp(36px, 11.1vw, 61px);
+  }
+  .intro p {
+    max-width: 24em;
+    font-size: 16px;
+    margin-block: 15px 24px;
+  }
+  .intro .btn {
+    height: 52px;
+    padding-inline: 21px;
+    gap: 24px;
+  }
+  .down {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+  }
+  .cover-foot {
+    bottom: 18px;
+  }
+  .controls {
+    gap: 5px;
+  }
+  .controls i {
+    width: 60px;
+  }
+  .controls > span {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .controls svg {
+    width: 24px;
+  }
+  .block {
+    padding-block: 48px;
+  }
+  .service-section,
+  .split,
+  .about {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .study,
+  .service-link {
+    display: none;
+  }
+  .service-toggle {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    padding-block: 20px;
+  }
+  .service-toggle[aria-expanded="true"] svg {
+    transform: rotate(45deg);
+  }
+  .inline-detail:not([hidden]) {
+    display: block;
+    padding: 0 0 24px 32px;
+  }
+  .inline-detail .more {
+    margin-top: 12px;
+  }
+  .service-section .note {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: clamp(26px, 7vw, 39px);
+  }
+  .about img {
+    order: 2;
+    aspect-ratio: 1.55;
+    height: auto;
+  }
+  .kicker {
+    margin-bottom: 14px;
+  }
+  .about h2 {
+    margin-bottom: 20px;
+  }
+  .split .note {
+    margin-top: 12px;
+  }
+  .doctors article p {
+    font-size: 14px;
+  }
+  .doctors article {
+    flex-wrap: wrap;
+  }
+  .more {
+    min-height: 39px;
+  }
+  summary {
+    font-size: 16px;
+  }
+  .contact,
+  footer .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .contact > div:first-child a {
+    font-size: 18px;
+  }
+  footer p {
+    text-align: left;
+  }
+  .dialog-content {
+    padding: 30px 19px 22px;
+  }
+  dialog h2 {
+    font-size: 27px;
+  }
+  dialog .btn {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  .choices {
+    gap: 4px;
+  }
+  .choices button {
+    font-size: 13px;
+    border-radius: 3px;
+  }
+  .close {
+    top: 14px;
+    right: 13px;
+    width: 36px;
+    height: 36px;
+  }
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .service-toggle {
+    font-size: 16px;
+    gap: 12px;
+  }
+  .choices button {
+    font-size: 12px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .controls {
+    gap: 3px;
+  }
+  .intro h1 {
+    font-size: 11.2vw;
+  }
+  .doctors article {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 359px) {
+  .choices button {
+    font-size: 11px;
+  }
+  .service-toggle {
+    font-size: 15px;
+  }
+  .service-section h2 {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
