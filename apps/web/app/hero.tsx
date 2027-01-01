@@ -75,8 +75,8 @@ export function Hero({ onBook }: { onBook: () => void }) {
             стоматология
           </h1>
           <p>
-            На первом приёме обсудим, что вас беспокоит, покажем варианты
-            лечения и объясним, из чего складывается стоимость.
+            <strong className="hero-tagline">Искусство современной стоматологии.</strong>
+            <span className="hero-description">Внимание к деталям, индивидуальное планирование и эстетика результата.</span>
           </p>
           <button className="btn ivory" onClick={onBook}>
             Записаться на приём
