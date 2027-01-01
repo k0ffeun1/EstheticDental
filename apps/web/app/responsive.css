@@ -455,9 +455,9 @@ html { scroll-padding-top: 20px; }
     linear-gradient(90deg, rgba(245,235,217,.98) 0%, rgba(234,218,195,.94) 30%, rgba(232,220,200,.55) 48%, transparent 76%),
     linear-gradient(0deg, rgba(238,224,204,.45), transparent 24%);
 }
-#home > main > .hero[data-tone="cream"] { color: #382e26; background: #e8dcc8; }
+#home > main > .hero[data-tone="cream"] { color: #554337; background: #e8dcc8; }
 #home > main > .hero[data-tone="cream"] .intro .btn.ivory { background: #554337; color: #fffaf1; border-color: #554337; }
-#home > main > .hero[data-tone="cream"] .down { color: #382e26; }
+#home > main > .hero[data-tone="cream"] .down { color: #554337; }
 @media (max-width: 980px) {
   #home > main > .hero[data-tone="cream"] .gallery:after {
     background: linear-gradient(180deg, rgba(66,48,35,.76), transparent 27%),
@@ -487,8 +487,8 @@ html { scroll-padding-top: 20px; }
 .hero-tone-preview { max-width: calc(100% - 24px); flex-wrap: wrap; }
 
 /* Cream preview: light top overlay and dark transparent navigation. */
-#home:has(> main > .hero[data-tone="cream"]) > header { color: #382e26; }
-#home:has(> main > .hero[data-tone="cream"]) > header .bar > div:first-child { border-color: #382e2655; }
+#home:has(> main > .hero[data-tone="cream"]) > header { color: #554337; }
+#home:has(> main > .hero[data-tone="cream"]) > header .bar > div:first-child { border-color: #55433755; }
 #home > main > .hero[data-tone="cream"] .gallery:after {
   background: linear-gradient(180deg, rgba(245,235,217,.96), rgba(245,235,217,.55) 14%, transparent 32%),
     linear-gradient(90deg, rgba(245,235,217,.98) 0%, rgba(234,218,195,.94) 30%, rgba(232,220,200,.55) 48%, transparent 76%),
