@@ -4,7 +4,7 @@ import { ArrowDown, MapPin } from "lucide-react";
 import { clinic } from "./clinic";
 
 export function Hero({ onBook }: { onBook: () => void }) {
-  const [tone, setTone] = useState<"petrol" | "cream">("petrol");
+  const [tone, setTone] = useState<"petrol" | "cream" | "aqua">("petrol");
   return (
     <section className="hero" data-tone={tone} aria-label="Знакомство с клиникой">
       <div className="gallery" aria-hidden="true">
@@ -40,6 +40,7 @@ export function Hero({ onBook }: { onBook: () => void }) {
       <div className="hero-tone-preview">
         <button type="button" aria-pressed={tone === "petrol"} onClick={() => setTone("petrol")}>1 · Petrol Blue</button>
         <button type="button" aria-pressed={tone === "cream"} onClick={() => setTone("cream")}>2 · Cream</button>
+        <button type="button" aria-pressed={tone === "aqua"} onClick={() => setTone("aqua")}>3 · Aqua Splash</button>
       </div>
     </section>
   );
