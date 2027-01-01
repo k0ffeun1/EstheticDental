@@ -444,3 +444,7 @@ html { scroll-padding-top: 20px; }
   #home > header .brand svg { width: 60.5px; }
   #home > header nav { gap: 18px; }
 }
+
+/* Soft Boutique booking button. */
+#home .intro .btn.ivory { width: 275px; max-width: 100%; height: 56px; justify-content: center; text-align: center; border-radius: 10px; background: #F5F2E9; color: #203638; border: 1px solid #F5F2E9; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+#home .intro .btn.ivory:hover { background: #214C53; color: #F5F2E9; border-color: #789B9D; }
