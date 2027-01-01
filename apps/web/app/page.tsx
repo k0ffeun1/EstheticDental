@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { Brand } from "./art";
+import { asset } from "./asset";
 import { Hero } from "./hero";
 import { Services } from "./services";
 import { Booking, type BookingStart } from "./booking";
@@ -154,7 +155,7 @@ export default function Home() {
           <div className="container about block">
             <img
               loading="lazy"
-              src="/photos/6812479.jpg"
+              src={asset("/photos/6812479.jpg")}
               alt="Кресло в стоматологическом кабинете"
             />
             <div>

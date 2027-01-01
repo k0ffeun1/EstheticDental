@@ -1,3 +1,4 @@
+import { asset } from "./asset";
 import { useRef, useState } from "react";
 import {
   ArrowDown,
@@ -11,17 +12,17 @@ import { clinic } from "./clinic";
 const slides = [
   {
     view: "patient",
-    image: "/photos/3779708.jpg",
+    image: asset("/photos/3779708.jpg"),
     description: "Осмотр на приёме",
   },
   {
     view: "doctor",
-    image: "/photos/3779702.jpg",
+    image: asset("/photos/3779702.jpg"),
     description: "Врач за работой",
   },
   {
     view: "room",
-    image: "/photos/6812453.jpg",
+    image: asset("/photos/6812453.jpg"),
     description: "Стоматологический кабинет",
   },
 ];
