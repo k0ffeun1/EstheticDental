@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { asset } from "./asset";
-import { ArrowDown, MapPin } from "lucide-react";
-import { clinic } from "./clinic";
+import { ArrowDown } from "lucide-react";
 
 export function Hero({ onBook }: { onBook: () => void }) {
   const [tone, setTone] = useState<"petrol" | "cream" | "aqua">("petrol");
@@ -13,8 +12,7 @@ export function Hero({ onBook }: { onBook: () => void }) {
       <div className="container cover">
         <div className="intro">
           <a className="location" href="#contacts">
-            <MapPin size={17} />
-            {clinic.address}
+            <span>Саранск · Короленко, 6</span>
           </a>
           <h1>
             Эстетическая
