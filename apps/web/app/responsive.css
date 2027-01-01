@@ -449,25 +449,22 @@ html { scroll-padding-top: 20px; }
 #home .intro .btn.ivory { width: 275px; max-width: 100%; height: 56px; justify-content: center; text-align: center; border-radius: 10px; background: #F5F2E9; color: #203638; border: 1px solid #F5F2E9; transition: background .2s ease, color .2s ease, border-color .2s ease; }
 #home .intro .btn.ivory:hover { background: #214C53; color: #F5F2E9; border-color: #789B9D; }
 
-/* Temporary designer-only tone comparison, revealed at bottom right. */
-#home > main > .hero {
-  --tone-dark: color-mix(in srgb, #142b30, #bba78d var(--cream-mix, 0%));
-  --tone-left: color-mix(in srgb, #143138, #d6c5ac var(--cream-mix, 0%));
-  --tone-mid: color-mix(in srgb, #214c53, #e8dcc8 var(--cream-mix, 0%));
+/* Temporary two-mode hero preview. */
+#home > main > .hero[data-tone="cream"] .gallery:after {
+  background: linear-gradient(180deg, rgba(66,48,35,.76), transparent 28%),
+    linear-gradient(90deg, rgba(245,235,217,.98) 0%, rgba(234,218,195,.94) 30%, rgba(232,220,200,.55) 48%, transparent 76%),
+    linear-gradient(0deg, rgba(238,224,204,.45), transparent 24%);
 }
-#home > main > .hero .gallery:after {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tone-dark) 82%, transparent), transparent 28%),
-    linear-gradient(90deg, color-mix(in srgb, var(--tone-left) 88%, transparent) 0%, color-mix(in srgb, var(--tone-mid) 68%, transparent) 30%, color-mix(in srgb, var(--tone-mid) 30%, transparent) 48%, transparent 72%),
-    linear-gradient(0deg, color-mix(in srgb, var(--tone-dark) 42%, transparent), transparent 24%);
-}
+#home > main > .hero[data-tone="cream"] { color: #382e26; background: #e8dcc8; }
+#home > main > .hero[data-tone="cream"] .intro .btn.ivory { background: #554337; color: #fffaf1; border-color: #554337; }
+#home > main > .hero[data-tone="cream"] .down { color: #382e26; }
 @media (max-width: 980px) {
-  #home > main > .hero .gallery:after {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--tone-dark) 78%, transparent), transparent 27%),
-      linear-gradient(0deg, color-mix(in srgb, var(--tone-left) 91%, transparent) 0%, color-mix(in srgb, var(--tone-mid) 68%, transparent) 38%, color-mix(in srgb, var(--tone-mid) 18%, transparent) 68%, transparent 88%);
+  #home > main > .hero[data-tone="cream"] .gallery:after {
+    background: linear-gradient(180deg, rgba(66,48,35,.76), transparent 27%),
+      linear-gradient(0deg, rgba(245,235,217,.98) 0%, rgba(234,218,195,.94) 38%, rgba(232,220,200,.35) 68%, transparent 88%);
   }
 }
-.hero-tone-preview { position: absolute; z-index: 5; right: 12px; bottom: 12px; width: min(230px, 85%); padding: 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; background: #203638ed; color: #fff; border-radius: 8px; font-size: 12px; opacity: 0; transition: opacity .2s ease; }
+.hero-tone-preview { position: absolute; z-index: 20; right: 12px; bottom: 12px; display: flex; gap: 5px; padding: 6px; border-radius: 8px; background: #203638ed; opacity: .35; transition: opacity .2s ease; }
 .hero-tone-preview:hover, .hero-tone-preview:focus-within { opacity: 1; }
-.hero-tone-preview label { grid-column: 1 / -1; }
-.hero-tone-preview input { width: 100%; min-width: 0; accent-color: #e8dcc8; cursor: ew-resize; }
-@media (hover: none) { .hero-tone-preview { opacity: .18; } .hero-tone-preview:focus-within { opacity: 1; } }
+.hero-tone-preview button { cursor: pointer; border: 1px solid #ffffff55; border-radius: 5px; background: transparent; color: white; font: 500 12px/1.2 var(--sans); padding: 8px 10px; }
+.hero-tone-preview button[aria-pressed="true"] { background: #f5f2e9; color: #203638; }
