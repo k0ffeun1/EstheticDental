@@ -1,0 +1,226 @@
+.explorer {
+  container-type: inline-size;
+  position: relative;
+  min-width: 0;
+  min-height: 535px;
+  background: #eeeae2;
+  isolation: isolate;
+}
+.explorer :global(.study) {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.tabs,
+.tools,
+.quick,
+.tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tabs {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #faf9f5;
+  z-index: 2;
+  padding: 3px;
+  box-shadow: 0 2px 10px #25342814;
+}
+.tabs button,
+.quick button,
+.tools button {
+  height: 39px;
+  min-width: 45px;
+  padding: 0 13px;
+  font-size: 14px;
+  gap: 8px;
+}
+.explorer button[aria-pressed="true"] {
+  background: #293e34;
+  color: white;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr) 44px auto;
+  background: radial-gradient(ellipse at 50% 40%, #fffdf9, #e8e4da);
+}
+.tune {
+  justify-self: end;
+  align-self: center;
+  margin: 15px 15px 0 0;
+  padding: 0 12px;
+  height: 45px;
+  font-size: 13px;
+  background: #faf9f5;
+}
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 6px;
+}
+.options select {
+  width: 100%;
+  padding-inline: 5px;
+}
+.editor label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 31px;
+}
+.editor input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #293e34;
+}
+.editor output {
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+}
+.editor .quick button {
+  padding-inline: 7px;
+  font-size: 12px;
+}
+.editor span {
+  color: #516052;
+  font-size: 12px;
+}
+.tag {
+  justify-self: end;
+  align-self: center;
+  font-size: 12px;
+  color: #516052;
+  margin: 12px 17px 0 0;
+}
+.panel canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.panel canvas:active {
+  cursor: grabbing;
+}
+.tools {
+  gap: 3px;
+}
+.tools button {
+  min-width: 34px;
+  padding-inline: 8px;
+}
+.tools button:hover,
+.quick button:hover {
+  background: #d9ded5;
+}
+.info {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px 20px 16px;
+  display: grid;
+  gap: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+.quick {
+  gap: 4px;
+}
+.quick button {
+  background: #ffffffaa;
+}
+.angles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.angles select {
+  padding-inline: 5px;
+}
+.angles button {
+  padding-inline: 5px;
+  min-width: 35px;
+}
+@container (max-width: 330px) {
+  .angles .quick {
+    gap: 2px;
+  }
+  .angles .quick button {
+    min-width: 29px;
+    padding-inline: 3px;
+  }
+}
+.info select {
+  margin: 0;
+  height: 41px;
+  font-size: 14px;
+  min-width: 0;
+  color: #253f32;
+}
+.info p {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #596255;
+}
+.status {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  background: #faf9f5;
+  padding: 14px;
+  font-size: 14px;
+}
+.status button {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .explorer {
+    min-height: 0;
+    height: clamp(530px, 75svh, 610px);
+  }
+  .info {
+    padding-inline: 10px;
+  }
+  .tabs {
+    top: 10px;
+    left: 10px;
+  }
+  .tag {
+    margin-right: 12px;
+  }
+  .info select {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .tag {
+    visibility: hidden;
+  }
+  .quick button {
+    min-width: 36px;
+    padding-inline: 9px;
+  }
+}
+@container (max-width: 340px) {
+  .tabs button,
+  .tune {
+    padding-inline: 7px;
+    min-width: 32px;
+    font-size: 12px;
+  }
+  .tune {
+    margin-right: 10px;
+  }
+  .editor .quick button {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+}

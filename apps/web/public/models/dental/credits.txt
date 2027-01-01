@@ -1,0 +1,19 @@
+EstheticDental • desktop.glb and mobile.glb
+
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+Gauthier Kervyn and Z-Anatomy contributors
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+
+BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+FBX distribution by Lluís Vinent Juanico
+https://github.com/LluisV/Z-Anatomy/tree/PC-Version/Resources/Models/FBX
+SkeletalSystem100.fbx and VisceralSystem100.fbx
+
+Adaptation by EstheticDental. Extracted 28 teeth, mandible, maxillae and two main gingival surfaces. Excluded labels and a small disconnected gingival fragment. Regrouped and recentered meshes, added FDI names, replaced materials, recalculated normals and simplified the mobile version. Units are normalized for illustration. Third molars are absent.
+
+Both adapted models are distributed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+No endorsement by the original authors is implied.

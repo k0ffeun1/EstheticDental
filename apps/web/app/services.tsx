@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { clinic, services } from "./clinic";
+import { DentalExplorer } from "./dental-3d/DentalExplorer";
 
 export function Services({
   onSelect,
@@ -11,6 +12,19 @@ export function Services({
 }) {
   const [preview, setPreview] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
+  const photo = (
+    <div className="study" aria-hidden="true">
+      {services.map((item, i) => (
+        <img
+          key={item.title}
+          loading="lazy"
+          src={item.photo}
+          alt=""
+          className={i === preview ? "visible" : ""}
+        />
+      ))}
+    </div>
+  );
   return (
     <section className="container block service-section" id="services">
       <div>
@@ -32,7 +46,10 @@ export function Services({
                 className="service-toggle"
                 aria-expanded={open === i}
                 aria-controls={"detail-" + i}
-                onClick={() => setOpen(open === i ? null : i)}
+                onClick={() => {
+                  setPreview(i);
+                  setOpen(open === i ? null : i);
+                }}
               >
                 <span className="number">0{i + 1}</span>
                 {item.title}
@@ -57,17 +74,13 @@ export function Services({
           <a href={clinic.tel}>по телефону</a>.
         </p>
       </div>
-      <div className="study" aria-hidden="true">
-        {services.map((item, i) => (
-          <img
-            key={item.title}
-            loading="lazy"
-            src={item.photo}
-            alt=""
-            className={i === preview ? "visible" : ""}
-          />
-        ))}
-      </div>
+      {process.env.NEXT_PUBLIC_JAW_PREVIEW === "on" ||
+      (process.env.NODE_ENV === "development" &&
+        process.env.NEXT_PUBLIC_JAW_PREVIEW !== "off") ? (
+        <DentalExplorer>{photo}</DentalExplorer>
+      ) : (
+        photo
+      )}
     </section>
   );
 }
