@@ -39,6 +39,8 @@ export function Hero({ onBook }: { onBook: () => void }) {
         <button type="button" aria-pressed={tone === "petrol"} onClick={() => setTone("petrol")}>1 · Petrol Blue</button>
         <button type="button" aria-pressed={tone === "cream"} onClick={() => setTone("cream")}>2 · Cream</button>
         <button type="button" aria-pressed={tone === "aqua"} onClick={() => setTone("aqua")}>3 · Aqua Splash</button>
+        <button type="button" aria-pressed={tone === "interior"} onClick={() => setTone("interior")}>4 · Interior Blue</button>
+        <button type="button" aria-pressed={tone === "signature"} onClick={() => setTone("signature")}>5 · Signature Blue</button>
       </div>
     </section>
   );
