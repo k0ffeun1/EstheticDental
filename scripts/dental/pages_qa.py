@@ -17,13 +17,16 @@ with tempfile.TemporaryDirectory(dir=base/'.preview') as tmp:
     shutil.copytree(base/'apps/web/public/models/original',project/'public/models/original')
     env=dict(os.environ,PAGES_BUILD='true',NEXT_PUBLIC_JAW_PREVIEW='on')
     subprocess.run(['node',str(base/'node_modules/next/dist/bin/next'),'build','--webpack'],cwd=project,env=env,check=True)
-    (project/'out').rename(Path(tmp)/'EstheticDental')
+    shutil.copytree(project/'out',Path(tmp)/'EstheticDental')
     os.chdir(tmp)
     try:
         with ThreadingHTTPServer(('127.0.0.1',0),Static) as srv:
             threading.Thread(target=srv.serve_forever,daemon=True).start()
             env['DENTAL_URL']=f'http://127.0.0.1:{srv.server_port}/EstheticDental/'
-            subprocess.run([sys.executable,'-X','utf8',str(base/'scripts/dental/benchmark.py')],env=env,check=True)
-            srv.shutdown()
+            try:
+                for script in ('benchmark.py','check_selection.py','check_services.py','check_opening.py','check_section.py','check_xray.py','check_caries.py'):
+                    subprocess.run([sys.executable,'-X','utf8',str(base/'scripts/dental'/script)],env=env,check=True)
+            finally:
+                srv.shutdown()
     finally:
         os.chdir(base)

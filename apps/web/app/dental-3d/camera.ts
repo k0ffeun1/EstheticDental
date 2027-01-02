@@ -6,6 +6,7 @@ export type CameraState = {
   pitch: number;
   zoom: number;
   focus: Vector3;
+  lowerWeight: number;
   row: Row;
 };
 const half = Math.PI / 2;
@@ -32,6 +33,7 @@ export function controls(
     pitch: startPitch,
     zoom: 1,
     focus: new Vector3(),
+    lowerWeight: 0,
     row: null,
   };
   let state = { ...home },
@@ -63,6 +65,11 @@ export function controls(
               pitch: MathUtils.lerp(from.pitch, next.pitch, k),
               zoom: MathUtils.lerp(from.zoom, next.zoom, k),
               focus: from.focus.clone().lerp(next.focus, k),
+              lowerWeight: MathUtils.lerp(
+                from.lowerWeight,
+                next.lowerWeight,
+                k,
+              ),
               row: next.row,
             };
       draw(state);
@@ -182,7 +189,7 @@ export function controls(
         row: key === "upper" || key === "lower" ? key : null,
       });
     },
-    focus: (focus: Vector3, yaw: number, pitch: number) =>
-      move({ ...home, focus, yaw, pitch, zoom: 2.35 }, 400),
+    focus: (focus: Vector3, yaw: number, pitch: number, lowerWeight = 0) =>
+      move({ ...home, focus, yaw, pitch, lowerWeight, zoom: 2.35 }, 400),
   };
 }

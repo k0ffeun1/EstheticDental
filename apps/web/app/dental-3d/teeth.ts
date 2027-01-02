@@ -15,6 +15,7 @@ export const teeth = [1, 2, 3, 4].flatMap((q) =>
       right = q === 1 || q === 4;
     return {
       id,
+      name,
       upper,
       right,
       position: i + 1,

@@ -11,6 +11,11 @@ export function Services({
   onBook: (index: number) => void;
 }) {
   const [preview, setPreview] = useState(0);
+  const [direction, setDirection] = useState<number | null>(null);
+  function show(index: number) {
+    setPreview(index);
+    setDirection(index);
+  }
   const [open, setOpen] = useState<number | null>(null);
   const photo = (
     <div className="study" aria-hidden="true">
@@ -34,8 +39,8 @@ export function Services({
             <div className="service" key={item.title}>
               <button
                 className="service-link"
-                onPointerEnter={() => setPreview(i)}
-                onFocus={() => setPreview(i)}
+                onPointerEnter={() => show(i)}
+                onFocus={() => show(i)}
                 onClick={() => onSelect(i)}
               >
                 <span className="number">0{i + 1}</span>
@@ -47,7 +52,7 @@ export function Services({
                 aria-expanded={open === i}
                 aria-controls={"detail-" + i}
                 onClick={() => {
-                  setPreview(i);
+                  show(i);
                   setOpen(open === i ? null : i);
                 }}
               >
@@ -77,7 +82,14 @@ export function Services({
       {process.env.NEXT_PUBLIC_JAW_PREVIEW === "on" ||
       (process.env.NODE_ENV === "development" &&
         process.env.NEXT_PUBLIC_JAW_PREVIEW !== "off") ? (
-        <DentalExplorer>{photo}</DentalExplorer>
+        <DentalExplorer
+          direction={direction}
+          changeDirection={setDirection}
+          onSelect={onSelect}
+          onBook={onBook}
+        >
+          {photo}
+        </DentalExplorer>
       ) : (
         photo
       )}

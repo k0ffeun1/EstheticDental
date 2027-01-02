@@ -22,7 +22,7 @@ export function createPose(root: T.Group, surfaces: T.Mesh[]) {
   const p = new T.Vector3(),
     q = new T.Vector3(),
     delta = new T.Vector3();
-  return (s: Settings, layer: Layer) => {
+  return (s: Settings, layer: Layer, includeBone = false) => {
     for (const { name, group, teeth, parts } of groups) {
       const sign = name === "upper" ? 1 : -1;
       group.scale.set(
@@ -71,7 +71,7 @@ export function createPose(root: T.Group, surfaces: T.Mesh[]) {
       for (const { mesh, vertices, inverse } of parts) {
         const tissue = mesh.userData.layer;
         mesh.visible = !tissue || tissue === layer;
-        if (!mesh.visible) continue;
+        if (!mesh.visible && !(includeBone && tissue === "bone")) continue;
         const transform = changes.get(mesh);
         const g = mesh.geometry,
           pos = g.attributes.position;

@@ -69,15 +69,17 @@ def root(cx, cy, dx, dy, rx, ry, length, bend):
     return join(join((section-radius)*1.7,z-length,.24),.32-z,.9)
 
 
-for params in [(-1.74,-1.7,-1.62,-1.55,1.64,2.06,12.9,-.47),
+ROOTS = [(-1.74,-1.7,-1.62,-1.55,1.64,2.06,12.9,-.47),
                (1.72,-1.55,1.95,-1.43,1.52,1.77,11.85,.54),
-               (-.13,1.96,.28,3.18,2.33,1.92,13.85,-.37)]:
+               (-.13,1.96,.28,3.18,2.33,1.92,13.85,-.37)]
+for params in ROOTS:
     body = union(body, root(*params), 1.65)
 
-mesh = finish(body, STEP, START)
-scene = trimesh.Scene()
-scene.add_geometry(mesh, node_name="tooth_16", geom_name="tooth_16")
 dst = ROOT / 'apps/web/public/models/original'
-dst.mkdir(parents=True, exist_ok=True)
-(dst/'molar-16.glb').write_bytes(scene.export(file_type='glb', include_normals=True))
-print(len(mesh.faces), mesh.extents*1000)
+if __name__ == "__main__":
+    mesh = finish(body, STEP, START)
+    scene = trimesh.Scene()
+    scene.add_geometry(mesh, node_name="tooth_16", geom_name="tooth_16")
+    dst.mkdir(parents=True, exist_ok=True)
+    (dst/'molar-16.glb').write_bytes(scene.export(file_type='glb', include_normals=True))
+    print(len(mesh.faces), mesh.extents*1000)
