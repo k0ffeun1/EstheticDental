@@ -3,7 +3,7 @@ import { asset } from "./asset";
 import { ChevronsDown } from "lucide-react";
 
 export function Hero({ onBook }: { onBook: () => void }) {
-  const [tone, setTone] = useState<"petrol" | "cream" | "aqua">("petrol");
+  const [tone, setTone] = useState<"petrol" | "cream" | "aqua" | "interior" | "signature">("petrol");
   return (
     <section className="hero" data-tone={tone} aria-label="Знакомство с клиникой">
       <div className="gallery" aria-hidden="true">
